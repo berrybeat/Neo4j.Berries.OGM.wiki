@@ -32,12 +32,12 @@ public class Movie
 But in neo4j the actors connection with a movie could have different variations like:
 
 <div align="center">
-![Neo4j incoming relation from person to the movie](assets/in_relation.svg.drawio.svg)
+![Neo4j incoming relation from person to the movie](./assets/in_relation.svg.drawio.svg)
 
 <i>Neo4j incoming relation from person to the movie</i>
 </div>
 <div align="center">
-![neo4j_outgoing.svg.drawio.svg](assets/neo4j_outgoing.svg.drawio.svg)
+![neo4j_outgoing.svg.drawio.svg](./assets/neo4j_outgoing.svg.drawio.svg)
 
 <i>Neo4j outgoing relation from movie to the person</i>
 </div>
