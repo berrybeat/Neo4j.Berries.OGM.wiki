@@ -32,16 +32,16 @@ public class Movie
 But in neo4j the actors connection with a movie could have different variations like:
 
 <div align="center">
-![Neo4j incoming relation from person to the movie](./assets/in_relation.svg.drawio.svg)
-
+<img src="https://github.com/berrybeat/Neo4j.Berries.OGM/assets/57224511/3a04ab01-873a-42ab-b30e-b437d6063d04" alt="Neo4j incoming relation from person to the movie" /><br>
 <i>Neo4j incoming relation from person to the movie</i>
 </div>
+<br>
 <div align="center">
-![neo4j_outgoing.svg.drawio.svg](./assets/neo4j_outgoing.svg.drawio.svg)
-
+<img src="https://github.com/berrybeat/Neo4j.Berries.OGM/assets/57224511/176a136a-e351-4b0a-a03c-3de24c6aefb1" />
+<br>
 <i>Neo4j outgoing relation from movie to the person</i>
 </div>
-
+<br>
 As you see the connection between a movie and and an actor, could be more than just listing actors under the movie and here the direction matters too. To define the relations you can use the following methods:
 
 ### To create a relation with multiple nodes
