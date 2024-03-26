@@ -21,7 +21,7 @@ and the above block will be sent to neo4j in one transaction. Now there will be 
 When it is needed to handle the transaction's commit stage, then you need to open an explicit transaction. To do so, the OGM library offers an `OpenTransaction` method for you to run your business code block in this transaction.
 
 ```csharp
-graphContext.Database.BeginTransaction(async => {
+graphContext.Database.BeginTransaction(async () => {
     graphContext.Movies.Add(movie1);
     await graphContext.SaveChangesAsync();
     graphContext.Movies.Add(movie2);
@@ -31,7 +31,7 @@ graphContext.Database.BeginTransaction(async => {
 At the end of the above block, the `Transaction.Commit` will run automatically. Now let's assume the block fails.
 
 ```csharp
-graphContext.Database.BeginTransaction(async => {
+graphContext.Database.BeginTransaction(async () => {
     graphContext.Movies.Add(movie1);
     await graphContext.SaveChangesAsync();
     throw new Exception("I'm a failure");
