@@ -162,4 +162,4 @@ graphContext.Anonymous("Movie")
 ```
 As you see, you need to pass the property names and the label as string. The `Anonymous` method also accepts a `NodeConfiguration` which you can define on the fly based on your generic configuration.
 
-> :warning: **IMPORTANT:** Please check this [cypher injection](./Creating-nodes.md#add-anonymous-nodes) warning out.
+> :warning: **IMPORTANT:** Please check this [cypher injection](https://github.com/berrybeat/Neo4j.Berries.OGM/wiki/Creating-nodes#add-anonymous-nodes) warning out.
