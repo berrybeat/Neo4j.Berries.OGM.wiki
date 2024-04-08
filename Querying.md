@@ -151,3 +151,15 @@ MATCH(l0:Movie WHERE l0.Id = '<some-id>') SET l0.ArchivedAt=timestamp() return l
 ```
 
 As you see, it will return all archived nodes.
+
+## Anonymous feature
+This feature lets you query nodes and their relations without having the objects available explicitly in C#. For example after v1.1.0 it is possible to:
+
+```csharp
+graphContext.Anonymous("Movie")
+    .Match(x => x.Where("Id", "<some-id>"))
+    .FirstOrDefault();
+```
+As you see, you need to pass the property names and the label as string. The `Anonymous` method also accepts a `NodeConfiguration` which you can define on the fly based on your generic configuration.
+
+> :warning: **IMPORTANT:** Please check this [cypher injection](./Creating-nodes.md#add-anonymous-nodes) warning out.
