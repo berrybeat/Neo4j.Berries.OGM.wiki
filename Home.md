@@ -35,3 +35,9 @@ Now that you have the `GraphContext` set up, you can add it to the dotnet's depe
 ```csharp
 builder.Services.AddNeo4j<MyGraphContext>(builder.Configuration, typeof(Program).Assembly);
 ```
+
+> [!NOTE]
+> The GraphContext exposes `DatabaseContext` and you can access an open session to run custom cypher queries. (available from v1.1.0)
+> ```csharp
+>graphContext.Database.Session.Run(cypher);
+>```
