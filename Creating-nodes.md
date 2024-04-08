@@ -30,7 +30,7 @@ After v1.1.0 it is possible to add new nodes to the database without knowing the
 > ```csharp
 > var label = "Movie { Id: 1, Name: 'Test' }); MATCH(a) detach delete a //"
 > ```
-> Then the normal cypher will be ignored and the database will be wiped out. This means it is **IMPORTANT** to validate the received label if it is coming from an untrusted source. [More info about cypher injection](https://neo4j.com/developer/kb/protecting-against-cypher-injection/?utm_source=Google&utm_medium=PaidSearch&utm_campaign=Evergreenutm_content=EMEA-Search-SEMCE-DSA-None-SEM-SEM-NonABM&utm_term=&utm_adgroup=DSA-use-cases&gad_source=1&gclid=Cj0KCQjwq86wBhDiARIsAJhuphm7IIrhdi3e7nE04ZWXqkuDUSbIf2TPNQXK9CEBuUFNerhlPoL_kSYaAmT1EALw_wcB)
+> Then the normal cypher will be ignored and the database will be wiped out. This means it is **IMPORTANT** to validate the received label if it is coming from an untrusted source. [More info about cypher injection](https://neo4j.com/developer/kb/protecting-against-cypher-injection/)
 
 To create an anonymous node, you can do the following:
 
