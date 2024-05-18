@@ -5,6 +5,8 @@ When registering the library in the dotnet's DI, the `Assembly` which you pass w
 
 It is also important to know that it is `Mandatory` to have this configuration defined for all the nodes you hold in one domain.
 
+Beside the assembly method, you can also build your configuration generically if it is not possible to implement the `INodeConfiguration`.
+
 ## How
 To define a configuration you will simply implement `INodeConfiguration` for the object you want, like the following.
 ```csharp
@@ -130,8 +132,40 @@ builder.Include(x => x.Title, x => x.Description);
 **Note:** The same type properties can be Excluded/Included with the same method as `params`.<br>
 **Note:** If neither exclusions nor inclusions are defined, the library will try to map everything.
 
+### Identifiers
+Identifiers are needed specially when a merge is happening. A merge command happens if the `Merge` or `MergeRange` are directly called or if in `Add` or `AddRange` you are trying to have some relations too. For example, let's say we pick the `Id` under a person as Identifier like this:
+
+```csharp
+builder.HasIdentifier(x => x.Id);
+```
+
+Now when a merge is happening, the cypher will be like:
+
+```cypher
+MERGE(p:Person { Id: $id }) SET p.FirstName=$firstName, p.LastName=$lastName
+```
+In the cypher above, if a person with the passed id is found it will update it, otherwise will create it.
+
+
 ### Special types
-The special types, like `Guid` are converted to string when saved to neo4j. Other types are still under investigation.
+The special types, like `Guid` or `Enums` are converted to string when saved to neo4j. Other types are still under investigation.
+
+
+## Anonymous configuration
+Under the GraphContext along with the explicitly defined `NodeSet<>`s, there is a method called `Anonymous()`. This method will accept the label of your node set and will give you a `NodeSet` object based on that label. The configuration for that anonymous NodeSet, should be passed while registering the GraphContext.
+
+```csharp
+builder.Services.AddNeo4j<ApplicationGraphContext>(builder.Configuration, options =>
+{
+    options
+        .Configure(options => options.For("Person", builder =>
+        {
+            builder.HasIdentifier("Id");
+        }));
+});
+```
+
+As you see, here the configuration is a bit different and instead of passing the assemblies to build the config from, you will pass a configuration per label explicitly. These configurations will be stored as a Singleton as long as your service is alive.
 
 ## Conventions
 In neo4j there are specific name conventions which we need to follow as much as we can. Some of these conventions conflict with C# conventions, but let's have a look.

@@ -20,7 +20,7 @@ First make sure you have added the following to your `appsettings.json`. The OGM
 **Note:** In case it is needed to use the default database, do not set the `Database` property. When this property is set, the library will open the sessions against the mentioned database.
 
 ## GraphContext
-As in Ef Core we need to extend the `DbContext` to define our `DbSet<>`, We need here to extend the `GraphContext` to define our `NodeSet<>`. Each `NodeSet<>` is considered a repository since the CRUD to each node is isolated to each `NodeSet<>`. You can define your graph context like below.
+As in Ef Core we need to extend the `DbContext` to define our `DbSet<>`, We need here also to extend the `GraphContext` to define our `NodeSet<>`. Each `NodeSet<>` is considered a repository since the CRUD to each node is isolated to each `NodeSet<>`. You can define your graph context like below.
 
 ```csharp
 public class MyGraphContext(Neo4jOptions options): GraphContext(options) 
@@ -35,9 +35,17 @@ Now that you have the `GraphContext` set up, you can add it to the dotnet's depe
 ```csharp
 builder.Services.AddNeo4j<MyGraphContext>(builder.Configuration, typeof(Program).Assembly);
 ```
+or
+```csharp
+builder.Services.AddNeo4j<ApplicationGraphContext>(builder.Configuration, options =>
+{
+    options
+        .ConfigureFromAssemblies(typeof(Program).Assembly);
+});
+```
 
 > [!NOTE]
-> The GraphContext exposes `DatabaseContext` and you can access an open session to run custom cypher queries. (available from v1.1.0)
+> The GraphContext exposes `DatabaseContext` and you can access an open session to run custom cypher queries.
 > ```csharp
 >graphContext.Database.Session.Run(cypher);
 >```
